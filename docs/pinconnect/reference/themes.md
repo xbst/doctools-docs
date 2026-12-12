@@ -1,6 +1,6 @@
 # Themes
 
-A theme controls how a generated pinout looks and behaves **around** the connectors — colors, fonts, the connector list, symbols, and a few responsive behaviors. The connector diagrams and pin colors themselves are board data and stay the same across themes; a theme restyles the page, the tooltips, and the list.
+A theme sets the colors, fonts and controls of a generated pinout. In **classic view** you choose a connector to see its pinout in a tooltip or panel. In **diagram view** you see every pinout around the board at once. Both views use the same connector boxes, drawings, pin colors and labels.
 
 Themes are bundled with `pinconnect` the same way connector types are, and you can add your own.
 
@@ -14,13 +14,13 @@ title = "My Board"
 image = "board.png"
 width = 1920
 height = 1080
-theme = "midnight"
+theme = "atlas"
 ```
 
-Or override it on the command line (this wins over the board's `theme`):
+In the [designer](../designer.md#7-generate-the-pinout), select **Atlas** in the **Theme** menu and press **Generate**. To override the board's theme for one render, use the [command line](../command-line.md#choose-a-theme).
 
 ```bash
-pinconnect board.toml --theme ocean
+pinconnect board.toml --theme atlas -i
 ```
 
 Precedence is **`--theme` → `[board] theme` → `default`**. A theme name is resolved from the board's `theme_dir` (default `./themes`, next to the config) first, then from the themes bundled with the package. An unknown name is an error naming both places it looked.
@@ -30,13 +30,44 @@ Precedence is **`--theme` → `[board] theme` → `default`**. A theme name is r
 | Theme | Look |
 |-------|------|
 | `default` | The stock light/dark palette with Roboto. What you get with no theme. |
+| `atlas` | Opens with all connectors in a diagram. Includes a view switch, zoom and pan in both views, and PNG export. Barlow Semi Condensed for text and IBM Plex Mono for pin labels. |
 | `slate` | Cool blue-gray, Glegoo — a serif face. |
 | `ocean` | Teal and cyan, Lexend. Roomy: larger list text and symbols, and the list always sits below the board. |
 | `terminal` | Green and pixel-monospaced (Geist Pixel), connector list open by default, symbols off. |
 | `midnight` | Indigo/violet, Inter UI with a monospaced pin-label font. Stacks below 720px. |
 | `workbench` | Warm neutrals with an amber accent, Inter. The pinout shows in a permanent panel under the board instead of a tooltip; list open, stacks below 900px. |
 
-Every theme provides both a light and a dark palette. See [Light and dark mode](#light-and-dark-mode) for how the page chooses between them.
+Atlas is the only bundled theme that opens in diagram view. The other six use classic view. Every theme has a [light and dark palette](#light-and-dark-mode).
+
+## Reading a diagram
+
+[Try the jumper board in Atlas](../examples/jumpers.md#all-six-pinouts-in-atlas). Each card shows the connector name, any enabled symbol, the oriented drawing with its pin labels, the type and count where applicable, and the full description. A [`none` connector](connector-types.md) gets a text card. Jumper choices and their descriptions appear directly on the card.
+
+A single connector has a line to its card. PinConnect looks for nearby, regularly spaced connectors with matching type, orientation and pin count, including pins supplied by the type. One box surrounds the group on the photo. A short line connects that box to an outlined grid of cards. Rows and columns follow the photo, including any empty slots. A gap or an irregular arrangement can split a group. You don't need to name a group, reorder the config or place the cards yourself.
+
+For example, **Fan voltage**, **Microstepping (A4988)** and **Data routing** share one row on the jumper board. All three are six-pin headers. Each has its own pin labels and settings. Hover over a header or its card to highlight just that pair.
+
+| To | Action |
+| --- | --- |
+| Read a card | Click or tap the connector or its card to keep the pair highlighted and bring a small card into reading range. Select it again, select the background or press **Escape** to clear the highlight. |
+| Change a jumper | Hover over a choice to preview the caps. Click or tap the choice to set it. Each group starts on its default, or its first choice if there is no default. |
+| Zoom and pan | Pinch, use **−** and **+**, or hold **Ctrl** or **Command** while scrolling. Drag to pan when zoomed in. **Fit** restores the overview. |
+| Scroll past an embedded diagram | At **Fit**, swipe vertically with one finger to scroll the page. After zooming in, use **Fit** to return to page scrolling. |
+| Use the keyboard | **Tab** to a hotspot or card to highlight the pair without zooming. Press **Enter** or **Space** to select it or activate a focused jumper choice. With the zoomed diagram itself focused, use the arrow keys to pan. Hold **Shift** for larger steps. |
+| Change views | Use **Show classic view** or **Show diagram**. Each view remembers its own zoom and position. Your diagram choices survive the switch. Reopening a classic pinout starts it at its defaults. |
+
+If the theme offers a view switch, you can link directly to either view by adding `?view=diagram` or `?view=classic` to the HTML file's URL.
+
+## Save diagram as PNG
+
+Use **Save diagram as PNG** in either view. Look for the download icon on narrow screens. The PNG includes the title, photo, every card with its labels, symbols and descriptions, the group outlines and links, and all jumper choices and cap positions in the current light or dark colors. Zoom and pan have no effect on the saved area. The image leaves out the toolbar, classic list and tooltips, selection highlights, keyboard focus and hover previews.
+
+The image uses the choices you made on the diagram. When you save from classic view with a connector pinned, the choices in that tooltip or panel apply to that connector in the PNG only. Unchanged groups use their starting positions.
+
+A desktop browser usually downloads the file immediately. On a phone, choose **Download PNG** or **Open PNG**. If your browser supports it, touch and hold the opened image to save it. For large diagrams PinConnect may reduce the resolution to fit the device. The dialog shows the pixel dimensions and the whole diagram stays in the image.
+
+!!! tip "If the browser cannot read the board photo"
+    Opening an HTML file directly from disk can let you see a relative photo while blocking the browser from copying it into a PNG. Choose the original photo in the dialog to retry. The file stays in your browser for that attempt. To avoid the prompt when sharing the HTML, [embed the photo](../command-line.md#embed-the-board-image) with `pinconnect board.toml -i` or turn on **Embed image** in the [designer](../designer.md#7-generate-the-pinout).
 
 ## Light and dark mode
 
@@ -46,7 +77,15 @@ The generated pinout has no light/dark control of its own: it takes the scheme f
 
 ## Theme gallery
 
-The same board in each bundled theme, light and dark. Every shot has the connector list open and one connector selected, so the list, tooltip and pin-label styling are all visible — `default` and `slate` ship with the list collapsed until you press the ☰ button.
+The same board in all seven themes. The classic examples show the connector list with **Filament Sensors 1** pinned. Atlas highlights the same connector and its card in the full diagram.
+
+### `atlas`
+
+The light palette pairs an ice-blue background (`#eaf2f4`) with ink-blue text (`#102f45`) and teal outlines (`#007672`). The dark palette uses deep blue (`#0d1d2a`), pale text (`#e9f5f8`) and turquoise outlines (`#60e1cf`). See [`atlas.toml`](https://github.com/xbst/PinConnect/blob/master/src/pinconnect/themes/atlas.toml) for both palettes. Select either image to see it at full size.
+
+| Light | Dark |
+|:-----:|:----:|
+| [![Light Atlas diagram with Filament Sensors 1 highlighted on the photo and in the bottom row of cards](../../assets/pinconnect/theme-atlas-light.webp)](../../assets/pinconnect/theme-atlas-light.webp) | [![Dark Atlas diagram with the first filament sensor and its card outlined in turquoise](../../assets/pinconnect/theme-atlas-dark.webp)](../../assets/pinconnect/theme-atlas-dark.webp) |
 
 ### `default`
 
@@ -107,14 +146,14 @@ CSS color values (hex, `rgb()`, `rgba()`, …). Token names are the generated CS
 |-------|-----------------|
 | `bg` | Page background |
 | `text` | Primary text |
-| `tip-bg` | Tooltip and connector-list background |
-| `tip-border` | Tooltip / list border |
+| `tip-bg` | Diagram card, jumper choice, tooltip and connector-list backgrounds |
+| `tip-border` | Card, choice, tooltip and list borders |
 | `tip-shadow` | Tooltip / list shadow |
 | `hs-hover`, `hs-stroke`, `hs-active` | Hotspot hover fill, outline, and pinned fill |
 | `hint-bg`, `hint-text` | Hint pill background / text |
 | `divider` | Divider lines |
 | `conn-body`, `conn-cavity`, `conn-stroke` | Connector housing fill, cavity fill, outlines |
-| `line-color` | Pin lead lines |
+| `line-color` | Pin lead lines, diagram links and card grid outlines |
 | `label-color` | Pin label text (and connector symbols) |
 | `desc-color` | Connector description text |
 | `type-color` | Connector type / pin-count text |
@@ -187,10 +226,30 @@ weights = "400;500"
 | `tooltip_below_breakpoint` | `768` | Width in px at/under which `"auto"` may place tooltips below the board |
 | `tooltip_max_width` | `420` | Tooltip box max width in px; always capped by the viewport width |
 | `tooltip_panel_min_height` | `0` | Floor in px for the `"panel"` box; it is otherwise exactly as tall as the tallest connector's pinout, so it never scrolls |
-| `fullscreen_button` | `true` | Show a fullscreen button beside the list toggle (see below) |
+| `fullscreen_button` | `true` | Show a fullscreen button in the toolbar |
+| `default_view` | `"classic"` | Open in `"classic"` or `"diagram"` view |
+| `view_switch_button` | `false` | Offer a button named for the destination view |
+| `classic_pan_zoom` | `false` | Enable pan, zoom and Fit in classic view. Diagram view always has them. |
+| `diagram_export_button` | `false` | Offer [Save diagram as PNG](#save-diagram-as-png) in either view, even on a classic page without a view switch |
+
+The four view and export settings are independent. Omitting them keeps the classic defaults. List, hint and tooltip placement settings apply to classic view. Diagram view keeps its cards around the board even on a phone.
+
+To open in diagram view with the same controls as Atlas, put this in your **theme file**.
 
 ```toml
 [behavior]
+default_view = "diagram"
+view_switch_button = true
+classic_pan_zoom = true
+diagram_export_button = true
+```
+
+To open in classic view with a list that stacks below the board on small screens, then let readers switch to the diagram, use this version.
+
+```toml
+[behavior]
+default_view             = "classic"
+view_switch_button       = true
 sidebar_default_open     = true
 sidebar_responsive_stack = true
 sidebar_stack_breakpoint = 720
@@ -201,9 +260,9 @@ font_scale               = 1.1
 
 > **Panel mode.** With `tooltip_placement = "panel"` there is no floating tooltip: a permanent box sits under the board, beside a full-height connector list on wide screens and between the board and the list when stacked. `hint_placement` has no effect in this mode, since the hint lives in the panel.
 
-> **Fullscreen.** The button beside the list toggle puts the pinout into the browser's fullscreen mode, so an embedded pinout gets the whole screen and, on a wide one, the side-by-side layout. Where element fullscreen is not available (iPhone Safari, or an embedding page whose iframe does not allow it; [md-iframe](../../md-iframe/embedding.md) does) it opens the pinout in a new tab instead, which also gives pinch-zoom on phones. The button is removed when neither can work, and `fullscreen_button = false` removes it always.
+> **Fullscreen.** The fullscreen button gives the pinout the whole screen. If the browser or the embedding page disallows element fullscreen, PinConnect tries to open the pinout in a new tab. [md-iframe](../../md-iframe/embedding.md) allows fullscreen. The button disappears when neither option is available or when you set `fullscreen_button = false`.
 
-> **Responsive stacking and embedding.** When the list stacks below the board, the pinout resizes itself to fit. If you embed it with [md-iframe](../../md-iframe/embedding.md), the iframe grows and shrinks to match — no fixed-height scrollbars. The page reports its height with the [auto-height protocol](../../md-iframe/auto-height.md), so other embedding code can do the same.
+> **Responsive stacking and embedding.** In a theme with responsive stacking, [md-iframe](../../md-iframe/embedding.md) adjusts the frame height to fit the stacked classic view. Switching to the diagram restores the original frame size. Switching back resumes [auto-height](../../md-iframe/auto-height.md).
 
 ### `[extra_css]`
 

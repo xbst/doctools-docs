@@ -56,10 +56,10 @@ Click **Generate**. The dialog renders your pinout and shows it exactly as it wi
 
 Two controls are worth knowing:
 
-- **Theme** changes the colors, fonts and layout of the finished page. Six are built in. Switch between them to see the effect immediately, and read [Themes](reference/themes.md) to write your own.
+- **Theme** changes the colors, fonts and layout of the finished page. Try **Atlas** to [show all connectors together](examples/jumpers.md#all-six-pinouts-in-atlas), or compare all seven [bundled themes](reference/themes.md#theme-gallery).
 - **Embed image** decides whether the board photo is written into the HTML. Leave it on and you get one self-contained file that works anywhere. Turn it off and the file is much smaller, but the photo has to sit beside it.
 
-Click **Download** to save the page. Open it in a browser and you have a page like this one, live here. Hover a connector on the board for its pinout, or open the connector list to browse every connector at once:
+Click **Download** to save the HTML page. In classic view, as shown below, hover over a connector for its pinout or open the connector list to browse the board.
 
 ![OwlFC-Mini interactive pinout](../pinouts/owlfc-mini/owlfc-mini.pinout.html){ type=iframe }
 

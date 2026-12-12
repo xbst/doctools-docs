@@ -1,13 +1,10 @@
 """Regenerate the bundled-theme gallery images for themes.md.
 
-For each bundled theme, generate the sample board with that theme, open it in
-the system Chrome (light and dark), open the connector list and pin one
-tooltip so a single frame shows nearly every theme token — list, symbols,
-tooltip, connector housing, pin labels, active-item highlight — then save a
-trimmed WebP.
+Capture the sample board in system Chrome in light and dark modes. Show
+the full Atlas diagram with one hotspot and card highlighted. In classic
+view, open the connector list and pin the same connector.
 
-Outputs ``docs/assets/pinconnect/theme-<name>-{light,dark}.webp`` for default/slate/ocean/
-terminal/midnight/workbench.
+Outputs ``docs/assets/pinconnect/theme-<name>-{light,dark}.webp`` for each theme.
 
 Run from the repository root:
 
@@ -32,11 +29,11 @@ from PIL import Image
 
 REPO = Path(__file__).resolve().parent.parent.parent
 ASSETS = REPO / "docs" / "assets" / "pinconnect"
-THEMES = ["default", "slate", "ocean", "terminal", "midnight", "workbench"]
+THEMES = ["default", "slate", "ocean", "terminal", "midnight", "workbench", "atlas"]
 # Frame heights that differ from the 760px default: ocean stacks its list below
 # the board (captured full page), workbench parks the pinout in a panel under it.
 TALL = {"ocean": 1997, "workbench": 1000}
-PIN_ID = "FS1"          # a connector that exists on the sample board; pinned for its tooltip
+PIN_ID = "FS1"          # highlight the same connector in both views
 
 
 def free_port() -> int:
@@ -83,16 +80,19 @@ def shoot(work: Path):
                               wait_until="networkidle")
                     page.wait_for_function("document.querySelector('.pw img')?.complete === true")
                     page.evaluate("document.fonts.ready")
-                    # Open the connector list if it starts collapsed.
-                    page.evaluate("""() => {
-                        const sb = document.querySelector('#sb');
-                        if (sb && sb.classList.contains('hid'))
-                            document.querySelector('#sb-btn')?.click();
-                    }""")
-                    time.sleep(0.4)
-                    page.eval_on_selector(f'.hs[data-id="{PIN_ID}"]',
-                                          "el => el.dispatchEvent(new MouseEvent('click', {bubbles:true}))")
-                    time.sleep(0.5)
+                    if theme == "atlas":
+                        # Clicking zooms in to read the card. Hover keeps the full diagram at Fit.
+                        page.locator(f'.dg-spot[data-id="{PIN_ID}"]').hover()
+                        page.locator(f'.dg-card.traced[data-id="{PIN_ID}"]').wait_for()
+                        page.locator(f'.dg-spot.traced[data-id="{PIN_ID}"]').wait_for()
+                        page.locator("#sb").wait_for(state="hidden")
+                    else:
+                        if page.locator("#sb.hid").count():
+                            page.locator("#sb-btn").click()
+                        time.sleep(0.4)
+                        page.eval_on_selector(f'.hs[data-id="{PIN_ID}"]',
+                                              "el => el.dispatchEvent(new MouseEvent('click', {bubbles:true}))")
+                        time.sleep(0.5)
                     out = ASSETS / f"theme-{theme}-{scheme}.webp"
                     png = work / f"shot-{theme}-{scheme}.png"
                     page.screenshot(path=str(png), full_page=stacked)
@@ -111,7 +111,7 @@ def main(toml_path: Path, png_path: Path):
         work = Path(td)
         generate_pinouts(toml_path, png_path, work)
         shoot(work)
-    print(f"OK - 12 theme gallery images written to {ASSETS.relative_to(REPO).as_posix()}/")
+    print(f"OK - {2 * len(THEMES)} theme gallery images written to {ASSETS.relative_to(REPO).as_posix()}/")
 
 
 if __name__ == "__main__":

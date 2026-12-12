@@ -58,7 +58,7 @@ You only touch these files when adding support for a connector the library does 
 
 ### 3. Themes
 
-A theme describes how the generated page *looks* — its light and dark color palettes, its fonts, and how the chrome behaves (whether the connector list sits beside the board or stacks below it on narrow screens, whether symbols are shown, and so on) — independent of any board. Six themes ship with the package in its [`themes/`](https://github.com/xbst/PinConnect/tree/master/src/pinconnect/themes) folder: `default`, `midnight`, `ocean`, `slate`, `terminal`, and `workbench`.
+A theme controls the generated page's colors, fonts, opening view and controls. The seven [bundled themes](https://github.com/xbst/PinConnect/tree/master/src/pinconnect/themes) are `default`, `atlas`, `midnight`, `ocean`, `slate`, `terminal` and `workbench`. [Atlas](examples/jumpers.md#all-six-pinouts-in-atlas) opens with a card for every connector around the board. The others open in classic view, where readers choose one pinout at a time.
 
 A board picks one through its `[board] theme` field, and `pinconnect -t <name>` overrides that for a single run (you can also include a path). Resolution works exactly like connector types: `pinconnect` checks the board's `theme_dir` (defaults to `./themes` next to the board config) first, then the themes bundled with the package.
 

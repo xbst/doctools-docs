@@ -46,9 +46,9 @@ y2 = 742
 | `image` | yes | — | Path to the board image, relative to the config. By default referenced (not embedded) by the output, so keep it next to the generated HTML. Use `pinconnect -i` to embed it instead. |
 | `width` | yes | — | Image width in pixels. |
 | `height` | yes | — | Image height in pixels. |
-| `title` | no | `"Pinout"` | Page title of the generated HTML (the browser tab) and the board image's alt text. Not drawn on the diagram itself. |
+| `title` | no | `"Pinout"` | Browser tab title and board image alt text. Diagram view also shows it above the board and includes it in the PNG. |
 | `connector_dir` | no | `"./connectors"` | Folder holding connector type `.toml` files, relative to the config. Types not found here fall back to the built-in types bundled with the package. |
-| `theme` | no | `"default"` | Name of the [theme](themes.md) to apply — colors, fonts, and behaviors of the generated page. |
+| `theme` | no | `"default"` | Name of the [theme](themes.md). Use `"atlas"` to [show all connectors](../examples/jumpers.md#all-six-pinouts-in-atlas) using the existing connector boxes. |
 | `theme_dir` | no | `"./themes"` | Folder holding theme `.toml` files, relative to the config. Names not found here fall back to the built-in themes. |
 
 `width` and `height` set the coordinate space that all connector positions are measured in, so they should match the actual image dimensions.
@@ -65,8 +65,8 @@ One entry per connector on the board.
 | `x1`, `y1`, `x2`, `y2` | yes | — | Bounding box of the connector on the image, in pixels. `(x1, y1)` and `(x2, y2)` are opposite corners. |
 | `orientation` | no | `0` | Rotation of the connector body in degrees: `0`, `90`, `180`, or `270`. |
 | `label_style` | no | `"staggered"` | How pin labels are arranged on horizontal connectors: `"staggered"`, `"staircase"`, or `"flat"`. See below. |
-| `description` | no | `""` | Longer text shown for the connector (e.g. a tooltip / detail line). |
-| `symbol` | no | `""` | Icon shown beside the connector in the list and tooltip when the theme shows symbols: a named icon, a literal glyph, or `"none"`. See below. |
+| `description` | no | `""` | Longer text shown on the diagram card and in the classic pinout. |
+| `symbol` | no | `""` | Icon shown beside the connector on its card and in the classic list and pinout when the theme shows symbols: a named icon, a literal glyph, or `"none"`. See below. |
 
 The bounding box places and sizes the connector graphic over the image; `orientation` rotates it so the rendered connector matches what's on the board. The designer sets all of these for you when you drag a box and pick an orientation.
 
@@ -98,7 +98,7 @@ label_style = "flat"
 
 ### `symbol`
 
-An optional icon shown beside the connector in the list and tooltip, hinting at what it is for. Themes that show symbols (most do by default; a theme can disable them) render it. The value is one of:
+An optional icon shown beside the connector on its card and in the classic list and pinout, hinting at what it is for. Themes that show symbols (most do by default; a theme can disable them) render it. The value is one of:
 
 - **A named icon** — resolved to a built-in SVG. The 19 built-in names and their aliases are listed below; an alias renders exactly the same icon as its canonical name.
 - **A literal glyph** — any other text renders as-is, e.g. `symbol = "⚡"` or an emoji.
@@ -214,10 +214,10 @@ A jumper joins two pins that are next to each other: neighbors in the same row, 
 
 ### In the pinout
 
-- The drawing opens with every group on its default setting, or its first one. A page printed or viewed without JavaScript shows the same.
-- The buttons respond once the tooltip is pinned by clicking or tapping the connector, like its close button. Hovering a button previews it, and clicking selects it.
+- Each group starts on its default setting, or the first one if no default is marked. Hover over a choice to preview the caps. Click or tap to choose it.
+- In [diagram view](themes.md#reading-a-diagram), use the buttons directly on a card. Choices persist when you switch views.
 - The pins the shown jumpers bridge stay at full strength and the others fade, so the eye goes to the jumper position.
-- Every time a connector's pinout opens, it starts from the defaults again.
+- In classic view, click or tap a connector to pin its pinout and enable the buttons. Reopening the pinout restores the starting choices.
 - The jumper caps take the theme's [`jumper` and `jumper-stroke`](themes.md#colorslight-colorsdark) colors.
 
 ### Common shapes

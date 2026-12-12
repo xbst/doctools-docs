@@ -7,6 +7,8 @@ An iframe does not size itself to its content. md-iframe fixes that with one sma
 
 PinConnect pinouts and 3DStep pages implement it. The live examples on this site use it: narrow the window until a pinout's connector list moves below the board, or a 3D page's step panel moves under its view, and the frame grows to fit.
 
+PinConnect reports height only for themes with [responsive stacking](../pinconnect/reference/themes.md#behavior) enabled. In classic view at or below the breakpoint, it reports the content height as the list expands or collapses. Switching to diagram view or widening the frame past the breakpoint sends `0` to restore the authored frame size. Returning to stacked classic view resumes content-height reports. Zooming or panning the diagram keeps the frame size fixed.
+
 A 3DStep page reports its height always, since every 3DStep page is as tall as its content. When its step panel sits under the view and its height animates from one step to the next, it reports every frame of the animation, so the frame follows smoothly. It reports nothing while it is in fullscreen, and sends `mdIframeHeight` alone.
 
 ## The message
