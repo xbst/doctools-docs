@@ -6,7 +6,7 @@ docs/3d/**/*.3dstep.html
 docs/firmware/**/*.webflash.html
 
 # Zensical build output and cache
-site/
+/site/
 .cache/
 
 # Python build and cache artifacts
