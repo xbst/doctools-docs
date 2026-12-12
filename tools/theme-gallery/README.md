@@ -1,8 +1,8 @@
 # Theme gallery
 
-Regenerates the twelve bundled-theme screenshots in [the themes reference](../../docs/pinconnect/reference/themes.md), in `docs/assets/pinconnect/`: `theme-<name>-{light,dark}.webp` for `default`, `slate`, `ocean`, `terminal`, `midnight`, and `workbench`.
+Regenerates the 14 screenshots in [the themes reference](../../docs/pinconnect/reference/themes.md). Each of the seven bundled themes gets a light and a dark image in `docs/assets/pinconnect/theme-<name>-{light,dark}.webp`.
 
-For each theme it runs `pinconnect` on a sample board with that theme, opens the result in the system Chrome (light and dark), opens the connector list and pins one connector's tooltip — a single frame that exercises nearly every theme token: list, symbols, tooltip, connector housing, pin labels, and the active-item highlight. `ocean` always stacks its list below the board, so it is captured full-page.
+The script runs `pinconnect` on the same board for each theme and opens the result in Chrome. For `atlas`, it hovers over a connector to highlight its hotspot and card while keeping the entire diagram in view. For `default`, `slate`, `ocean`, `terminal`, `midnight`, and `workbench`, it opens the classic list and pins the same connector. The full-page `ocean` capture includes the list below the board.
 
 Run from the repository root after a theme or renderer change that affects appearance:
 
@@ -13,4 +13,4 @@ python tools/theme-gallery/generate.py BOARD.toml BOARD.png   # your own board
 
 The default board lives outside the repo, so a contributor should pass their own board TOML and image. It needs a connector with id `FS1` to pin; change `PIN_ID` in `generate.py` if your board names things differently.
 
-Requires `playwright` and `pillow` (`pip install playwright pillow`); Playwright drives the system Chrome, no download needed, and the pinouts load their fonts from Google Fonts, so this needs network access. Output is resized to 1600px wide and saved as WebP (~110 KB each) to keep the repo small. Commit the regenerated `.webp` files.
+Install PinConnect, Playwright and Pillow as described in the [generator setup](../README.md). Playwright uses the system Chrome and needs network access for Google Fonts. The script saves 1600-pixel-wide WebP files. Compare decoded pixels with the previous images and commit only new or visibly changed captures.

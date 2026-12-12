@@ -17,6 +17,8 @@ Things to try:
 
 The pinout uses `isikstech`, a theme kept beside the board folders rather than bundled with PinConnect. It has a transparent background, amber highlights, Roboto, and `tooltip_placement = "panel"`, which shows the selected connector in a panel under the board instead of a floating tooltip.
 
+To see all 18 pinouts together, download the two files below and run `pinconnect owlfc-mini.toml --theme atlas -i`. You can also [try Atlas on the jumper board](jumpers.md#all-six-pinouts-in-atlas).
+
 ## The sources
 
 Download [`owlfc-mini.toml`](../../pinouts/owlfc-mini/owlfc-mini.toml) and [`owlfc-mini.png`](../../pinouts/owlfc-mini/owlfc-mini.png) to open the board in the [designer](https://pinconnect.isiks.tech). The designer cannot read the board's own theme, so it renders the board with the default theme and says so.

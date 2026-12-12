@@ -150,10 +150,12 @@ pinconnect board.toml -i other.png
 `-t` / `--theme` overrides the board's `[board] theme` for one run:
 
 ```bash
-pinconnect board.toml --theme midnight
+pinconnect board.toml --theme atlas -i
 ```
 
-The bundled themes are `default`, `midnight`, `ocean`, `slate`, `terminal` and `workbench`.
+This renders the [Atlas diagram](examples/jumpers.md#all-six-pinouts-in-atlas) and embeds the photo so readers can [save a PNG](reference/themes.md#save-diagram-as-png) even when opening the HTML directly from disk. The command writes an interactive HTML file. Readers choose when to save the image.
+
+The seven [bundled themes](reference/themes.md#bundled-themes) are `default`, `atlas`, `midnight`, `ocean`, `slate`, `terminal` and `workbench`.
 
 ## Regenerating as a board changes
 

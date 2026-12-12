@@ -22,7 +22,7 @@ Run each one from the repository root, for example `python tools/theme-gallery/g
 |---|---|---|
 | [`symbol-icons`](symbol-icons/) | `symbols/*.svg` | a change to `symbols.py` |
 | [`connector-gallery`](connector-gallery/) | `connector-gallery.webp`, `label-styles.webp`, and the live gallery board in `docs/pinouts/connectors/` | a new or changed connector type or body style |
-| [`theme-gallery`](theme-gallery/) | the 12 `theme-*.webp` | a theme or renderer change that affects appearance |
+| [`theme-gallery`](theme-gallery/) | the 14 `theme-*.webp` images, including the Atlas diagram in light and dark | a theme or renderer change that affects appearance |
 | [`designer-screenshots`](designer-screenshots/) | the 9 `designer-*` and `workflow-*` PNGs | a change to the designer's chrome |
 | [`jumper-gallery`](jumper-gallery/) | `jumper-shapes.webp`, `workflow-jumpers.png`, and the live jumper board image | a change to how jumper settings draw, or to the designer's settings section |
 | [`3dstep-theme-gallery`](3dstep-theme-gallery/) | the 8 `3dstep/theme-*.webp` | a 3DStep theme or viewer change that affects appearance |

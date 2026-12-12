@@ -38,7 +38,7 @@ The table follows the designer's **Type** menu, which lists each type under a ca
 
 The `header-male` types are also the ones that take [jumper settings](board-toml.md#connectorsetting): where a header's jumpers go and what each position means, drawn as jumper caps over the pins. A board connector of any other type with settings is an error.
 
-`none` goes further and draws nothing at all: a connector of that type is only a hotspot over the image, carrying a name and an optional description. Use it to point at anything with no pinout to show, such as a microcontroller, a mounting hole, or a fuse holder. It ignores any pins you give it, and both its list entry and its tooltip leave out the type name and pin count that other connectors carry, so nothing reads as "0-pin".
+The `none` type marks a spot on the image with a name and optional description. Use it for a microcontroller, mounting hole, fuse holder or anything else with no pinout to show. PinConnect ignores any pins you give it. The [diagram card](themes.md#reading-a-diagram) and classic pinout omit the drawing, type and pin count.
 
 Each type rendered, so you can pick one by its look:
 

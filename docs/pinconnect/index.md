@@ -5,7 +5,7 @@ hide:
 ---
 # PinConnect
 
-PinConnect turns a photo of a circuit board into an interactive pinout diagram: hover or tap a connector and its pin names, colors, and description appear. The result is a single HTML file you can open in a browser, share, or embed in a documentation site.
+PinConnect turns a photo of a circuit board into an interactive pinout diagram. Hover or tap a connector to see its pins, or [open all the pinouts together in Atlas](examples/jumpers.md#all-six-pinouts-in-atlas). You can open the generated HTML in a browser, share it or embed it in a documentation site.
 
 ![OwlFC-Mini interactive pinout](../pinouts/owlfc-mini/owlfc-mini.pinout.html){ type=iframe style="height:80vh;min-height:500px;width:100%" }
 

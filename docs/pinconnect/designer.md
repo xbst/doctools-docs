@@ -72,7 +72,7 @@ With a connector selected, the **Connector Editor** shows:
 - **Orient.**: rotation, one of 0°, 90°, 180° or 270°.
 - **Labels**: flat, staircase or staggered pin labels on horizontal connectors, to avoid overlaps.
 - **Desc.**: an optional longer description.
-- **Symbol**: an optional icon beside the connector in the generated list and tooltip. A named icon such as `power` or `fan`, a literal glyph, or `none`. The field suggests the built-in names as you type. See [`symbol`](reference/board-toml.md#symbol).
+- **Symbol**: an optional icon beside the connector on a diagram card or in the classic list and pinout. A named icon such as `power` or `fan`, a literal glyph, or `none`. The field suggests the built-in names as you type. See [`symbol`](reference/board-toml.md#symbol).
 
 The preview underneath is drawn by the generator, so it is exactly the shape the finished pinout will contain.
 
@@ -129,6 +129,8 @@ Click **Generate**. The dialog renders the pinout and shows the real page, not a
 - **Theme** sets the board's `theme`, the same setting as the toolbar's selector, and re-renders, so the page you download always matches the config you save. Undo takes a change back once the dialog is closed.
 - **Embed image** writes the board photo into the HTML. On, you get one self-contained file. Off, the file is far smaller but needs the photo beside it. The size beside the toggle is the size of what you are about to download.
 - **Download** saves the page as `<image name>.pinout.html`.
+
+Choose **Atlas** to preview [all connectors together](examples/jumpers.md#all-six-pinouts-in-atlas). The boxes you drew on the board determine how PinConnect groups and places the cards. Select a card to read it, change jumper choices and use [Save diagram as PNG](reference/themes.md#save-diagram-as-png) inside the preview to save a still image. The dialog's **Download** button saves the interactive HTML.
 
 If the config cannot be rendered, the dialog shows why and Download is disabled until it can.
 
