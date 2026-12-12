@@ -93,7 +93,7 @@ Nothing you configure or build is uploaded. The board you are working on lives i
 | Key | Holds |
 |---|---|
 | `webflash.configure.auto` | `1` once a version's sources have loaded in this browser: later visits load the configuration at once, behind page 1, without waiting for **Next**. |
-| `webflash.build.auto` | `1` once the compiler is in the download cache: a later **Build** downloads nothing new and asks nothing. **Clear cache** removes it, so the next build lists its downloads and waits for a click. |
+| `webflash.build.auto` | `1` once the compiler is cached. Later builds can start downloads without asking again. **Clear cache** removes this key. |
 | `webflash.build.workers` | **About**'s **Compiler workers**, 1 to 8. Absent means **Automatic**. |
 | `webflash.kconfig.folds.<project>` | Which menus of the Configure tree you opened or closed, per project. |
 | `webflash.config.minimal` | The **.config** tab's **Minimal (defconfig)** checkbox. |
@@ -123,7 +123,7 @@ A download that breaks off names the file and how far it got, and nothing of it 
 
 ![The About dialog: the versions, the Build section with Compiler workers and the storage used, the licenses, and Clear cache](../../assets/webflash/site-about.webp)
 
-**Clear cache** deletes the `webflash-v1` cache: the compiler and every source bundle download again when next needed, and the next **Build** lists what it will download and waits for a click. It leaves the local storage settings and the browser's own HTTP cache alone; your browser's site settings clear those.
+**Clear cache** empties the `webflash-v1` download cache and removes only `webflash.build.auto` from local storage. The site fetches the compiler and source bundles again as needed. The next build asks before downloading unless you already agreed on the Firmware step. All other local storage settings and the browser's HTTP cache stay intact.
 
 ## Where the downloads come from
 

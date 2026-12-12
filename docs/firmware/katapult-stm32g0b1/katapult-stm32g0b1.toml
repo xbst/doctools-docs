@@ -1,6 +1,6 @@
 # The Katapult bootloader itself for an STM32G0B1 on USB, flashed with the
 # chip's DFU bootloader. The build also makes Katapult's deployer, which
-# installs Katapult from a board that already runs a bootloader.
+# requires an existing bootloader with an 8 KiB offset.
 
 [board]
 title = "Katapult for STM32G0B1"
@@ -9,7 +9,7 @@ theme_dir = ".."
 description = """
 The Katapult bootloader for an STM32G0B1 board on USB, taking the first 8 KiB of flash. Install it once with DFU; after that, Klipper updates go through Katapult over USB.
 
-The build also makes `deployer.bin`, which a board that already runs Katapult can use to update it."""
+Use `deployer.bin` only if the board's existing bootloader starts applications at **8 KiB**. For any other offset, build a deployer that matches it."""
 
 [firmware]
 project = "katapult"

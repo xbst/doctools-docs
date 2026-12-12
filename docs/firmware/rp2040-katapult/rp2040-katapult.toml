@@ -1,11 +1,11 @@
 # An RP2040 board with Katapult in its first 16 KiB: Klipper updates over USB
-# through Katapult, with PICOBOOT as the way back when Katapult is missing.
+# through Katapult or over PICOBOOT. Neither method installs Katapult here.
 
 [board]
 title = "RP2040 with Katapult"
 theme = "isikstech"
 theme_dir = ".."
-description = "Klipper firmware for an RP2040 board with the Katapult bootloader installed. Katapult takes the update over USB; if the board has no Katapult yet, flash it in BOOTSEL mode with PICOBOOT first."
+description = "This card requires **Katapult already installed** in the first 16 KiB of flash. Both Katapult over USB and PICOBOOT write only Klipper at the 16 KiB offset. Without a bootloader, that image cannot start."
 
 [firmware]
 project = "klipper"

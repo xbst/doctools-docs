@@ -138,7 +138,7 @@ Leaving the page with unsaved changes asks first.
 
 ## Generate
 
-**Generate** renders the page a card is: the same `.webflash.html` file `webflash board.toml` writes. The first time, it starts the Python runtime.
+**Generate** renders the card's `.webflash.html` file in the browser. The first time, it starts the Python runtime.
 
 ![The Generate dialog: the theme select, the -i checkbox, Copy link, Download TOML and Download HTML across the top, the files the TOML names, and the preview of the card below](../../assets/webflash/site-generate.webp)
 
@@ -150,6 +150,8 @@ Leaving the page with unsaved changes asks first.
 - **Copy link** copies the "Open in WebFlash" link, as the TOML tab's does. **Download TOML** downloads the board TOML.
 - **Download HTML** downloads `<name>.webflash.html`. The bar shows its size.
 
-The preview is the card itself, running against this site: you can step through it, pick setups and options, and build, as a reader would. To run here, it is rendered a second time with `engine_url` pointing at this site's own runtime and with every attached file inside it; a photo you have not attached is left out of it. **Download HTML** is the first render, unchanged: the same bytes as `webflash` on the same TOML, and `webflash board.toml -i` when the box is ticked. The line under the preview gives that command.
+The preview is the card itself. You can pick setups and options and build as a reader would. The site renders the preview separately with `engine_url` pointing at its own runtime and every attached file inside it. It leaves out a photo you have not attached.
+
+**Download HTML** saves the original render. To get the same bytes, run the command shown below the preview with the same WebFlash version, TOML, theme and assets. The command includes `-i` when the box is ticked. Only the command line can load a [board-local theme](../reference/themes.md#creating-your-own-theme).
 
 [Embedding a card](../embedding.md) takes the page from here to a docs site, and [The generated page](../reference/page.md) describes what is in it.

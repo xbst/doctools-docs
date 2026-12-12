@@ -5,7 +5,7 @@ description: "Install the webflash command, run the WebFlash site locally, rende
 
 The site is the quickest way to make a board TOML and its card, but it needs a person. `webflash` renders the same card from a saved board TOML with no interaction, which is what you want for regenerating cards as a board changes, keeping them in version control, or publishing a documentation site from CI.
 
-The output is identical either way. The site's **Generate** runs this same renderer in the browser, so a board TOML rendered in both places produces the same bytes.
+The site's **Generate** and the command line produce the same bytes when they use the same WebFlash version, board TOML, theme, assets and `-i` setting. For a [board-local theme](reference/themes.md#creating-your-own-theme), render with the command line. The site cannot read `theme_dir` and may use a bundled theme of the same name.
 
 Rendering a card builds no firmware: the card does that, in the reader's browser, when they ask for it. The command line has three jobs:
 
@@ -201,7 +201,7 @@ The board TOML is the thing worth keeping in version control. A card is derived 
 webflash docs/firmware/my-board/my-board.toml -i
 ```
 
-Because the site and the command produce the same bytes, you can move between them freely: configure a board in the site, save the TOML, and regenerate it from a script afterwards. **Open TOML** in the site takes it back for the next change.
+You can configure a board on the site, save its TOML and regenerate the card from a script. Keep the files the TOML names with it, including any local theme. For the next change, use **Open TOML** on the site and attach the photo or firmware file again. Render [local themes](reference/themes.md#creating-your-own-theme) with the command line after each edit.
 
 ## Publish from CI
 

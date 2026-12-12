@@ -51,14 +51,9 @@ The browser refuses the device for this page:
 
 ### The CAN adapter is busy on Linux
 
-The kernel's `gs_usb` driver owns a candleLight adapter or a Klipper USB to CAN bridge as `can0`, and the browser cannot claim it until you release it:
+The browser cannot claim a candleLight adapter or a Klipper USB to CAN bridge while the kernel's `gs_usb` driver holds it. Before taking any interface down, run `ls -l /sys/class/net/can*/device` and match the link target to your adapter's entry in `/sys/bus/usb/drivers/gs_usb/`. Another bus may be using `can0`.
 
-1. Stop a Klipper host that uses the same adapter.
-2. `sudo ip link set can0 down`
-3. `echo <name> | sudo tee /sys/bus/usb/drivers/gs_usb/unbind`, with `<name>` the adapter's entry in `/sys/bus/usb/drivers/gs_usb/`, like `1-3:1.0`.
-4. Click **Connect** again. Replug the adapter after flashing, so the kernel takes it back.
-
-The udev rule for `1d50:606f` may be needed too; see [Linux](flashing.md#linux).
+Follow the [Linux instructions](flashing.md#linux) to release the matching interface and check the udev rule for your adapter (`1d50:606f` or `1209:2323`). Click **Connect** again and replug the adapter after flashing.
 
 ### "The board did not answer"
 
@@ -213,7 +208,7 @@ A frame that allows only one of the two keeps the methods on that one, and its n
 
 ### Firefox and Safari
 
-Firefox and Safari have no WebUSB and no Web Serial, so they cannot flash. They configure and build, and the Flash step offers the files to download; every method shows **(not here)** with the reason. Flash the files with Chrome or Edge, or with `dfu-util`, `picotool` or Katapult's `flashtool.py`. The site has been tried in Firefox; Safari has not been opened with it yet.
+Firefox and Safari have no WebUSB and no Web Serial, so they cannot flash. In Firefox, you can configure, build and download the files. The Flash step marks unavailable methods **(not here)** and explains why. Safari is expected to work the same way but has not been tested. Flash the files with Chrome or Edge, or with `dfu-util`, `picotool` or Katapult's `flashtool.py`.
 
 ### Brave
 

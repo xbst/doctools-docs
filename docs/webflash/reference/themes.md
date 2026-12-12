@@ -27,7 +27,7 @@ webflash board.toml --theme slate
 
 Precedence is **`--theme` → `[board] theme` → `default`**. A theme name is resolved from the board's `theme_dir` (default `./themes`, next to the TOML) first, then from the themes bundled with the package. An unknown name is an error naming both places it looked: `Theme 'ocean' not found in <your themes folder> or <the bundled themes folder>`.
 
-In the site, the **Theme** selects of the Embed options tab and the Generate dialog set `[board] theme`, so the saved TOML renders to the same page with the command line. The site offers the bundled themes only; see [your own theme](#creating-your-own-theme).
+On the site, the **Theme** selects in Embed options and Generate set `[board] theme`. The site offers only bundled themes. The command line gives a [board-local theme](#creating-your-own-theme) of the same name priority.
 
 ## Bundled themes
 
@@ -156,11 +156,15 @@ source = "google"
 weights = "400;500"
 ```
 
-A system stack keeps the page free of any font download:
+To avoid font downloads, set both fonts to system stacks.
 
 ```toml
 [font]
 family = "system-ui, -apple-system, 'Segoe UI', sans-serif"
+source = "system"
+
+[font.mono]
+family = "ui-monospace, 'Cascadia Mono', Consolas, monospace"
 source = "system"
 ```
 

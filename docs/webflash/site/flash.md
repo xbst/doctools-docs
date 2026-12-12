@@ -9,7 +9,7 @@ This page is about the step's controls. What each method needs, the drivers per 
 
 ![The Flash step for Katapult and Klipper built together: the Method select on "DFU (STM32 ROM) · flashes both at once", the reason under it, the list of what gets written with Katapult at 0x08000000 and Klipper at 0x08002000, the numbered steps and the Connect button](../../assets/webflash/site-flash-pair.webp)
 
-Flashing needs Chrome or Edge on a computer: they have WebUSB and Web Serial, which the methods use to talk to the board. Brave runs every method but the UF2 drive unless you turn its File System Access flag on. Firefox and Safari have neither API, so there the step offers the downloads only; see [Troubleshooting](../troubleshooting.md#firefox-and-safari).
+Flashing needs Chrome or Edge on a computer. They have WebUSB and Web Serial, which the methods use to talk to the board. Brave runs every method but the UF2 drive unless you turn its File System Access flag on. Firefox offers downloads only. Safari is [expected to do the same](../troubleshooting.md#firefox-and-safari) but has not been tested.
 
 ## What the step offers
 
@@ -34,11 +34,11 @@ The **Method** select lists the ways this firmware can be written, best first. T
 | **UF2 drive (RP2 BOOTSEL)** | `uf2` | the File System Access API |
 | **Download the files** | `download` | nothing: you save the files |
 
-The list comes from the configuration: the chip, the communication interface and whether the firmware starts after a bootloader. A Klipper build with a bootloader offset gets Katapult first (over CAN for a CAN build), then the chip's ROM method (DFU on an STM32 whose ROM has USB DFU, PICOBOOT and the UF2 drive on an RP2040 or RP2350), then **Download the files**. [Flashing methods](../flashing.md#how-the-methods-are-picked) has the whole rule.
+The chip, communication interface and bootloader offset determine the list. A Klipper build for STM32 or RP2 with a bootloader offset gets Katapult first, then any ROM methods, then **Download the files**. On an LPC176x with a 16 KiB offset, the order is **Download the files**, then **Katapult**. See [How the methods are picked](../flashing.md#how-the-methods-are-picked).
 
 The line under the select says why the method is offered, such as "Why Katapult: the firmware starts at 0x08002000, after a bootloader, so Katapult updates it over USB."
 
-The board TOML can narrow and order the list: `[flash] methods`, or a setup's own `methods`, keeps only the methods it names, in its order. A method it names that does not fit the configuration is left out, with a warning under the reason line: "The board TOML's "dfu" does not fit this configuration, so it is left out." See [`[flash]`](../reference/board-toml.md#flash) in the board TOML reference.
+The board TOML's [`[flash] methods`](../reference/board-toml.md#flash), or a setup's own `methods` if present, keeps only compatible methods in the order listed. WebFlash warns about each incompatible method it leaves out. If none fit, it offers **Download the files** alone.
 
 A method this browser cannot run stays in the list with **(not here)** after its name. Picking it shows why, for example "**DFU** needs WebUSB, which this browser does not have (Chrome or Edge do): download the files and flash them with Chrome or Edge, or your usual tools.", and offers the downloads instead.
 
@@ -92,7 +92,7 @@ The Method select then has two kinds of methods:
 
 ![The Flash step on "Katapult (USB or UART) · Klipper only": the notice that Katapult has to be on the board already, the write list with Katapult marked as already on the board and Klipper as the one row to write, and the Connect and Restart Klipper into Katapult buttons](../../assets/webflash/site-flash-katapult.webp)
 
-A chip whose ROM has no method WebFlash runs, such as the LPC176x, has no "flashes both at once" method. There the notice says to copy `deployer.bin` to the SD card as `firmware.bin` and power the board up once (when the Katapult build made a `deployer.bin`), or else to write `katapult.bin` with an SWD or ISP tool, and **Download the files** lists the same steps. See [Klipper and Katapult together](../flashing.md#klipper-and-katapult-together).
+A chip whose ROM has no method WebFlash runs, such as the LPC176x, has no "flashes both at once" method. The notice and **Download the files** explain how to install Katapult first. Before copying `deployer.bin` to the SD card as `firmware.bin`, check that its offset matches the existing bootloader. Without a suitable deployer, write `katapult.bin` with an SWD or ISP tool. See [Klipper and Katapult together](../flashing.md#klipper-and-katapult-together).
 
 ## Confirm and flash
 

@@ -10,7 +10,7 @@ WebFlash writes firmware from the browser through the chip's own ROM bootloader 
 Flashing needs **Chrome or Edge on a computer**, over HTTPS or from `localhost`: the methods talk to the board through WebUSB and Web Serial, and the UF2 drive through the File System Access API.
 
 - **Brave** runs every method but the UF2 drive: it ships with the File System Access API off. Turn on `brave://flags/#file-system-access-api` and restart Brave, or download the `.uf2` and copy it onto the drive yourself.
-- **Firefox and Safari** have no WebUSB and no Web Serial. They configure and build, and the Flash step offers the files to download.
+- **Firefox and Safari** have no WebUSB and no Web Serial. Firefox can configure, build and download the files. Safari is expected to work the same way but has not been tested.
 - **Chrome on Android** has WebUSB but no Web Serial and no folder picker, so the Flash step offers DFU and PICOBOOT there, with the board on a USB OTG adapter. No board has been flashed from Android so far.
 
 ## The methods at a glance
@@ -38,14 +38,13 @@ dfu = "Hold BOOT, tap RESET, release BOOT, then click Connect."
 
 The Flash step reads the methods from the firmware's resolved `.config`: the chip, the communication interface, and whether the firmware starts after a bootloader (its application address is not the start of the flash).
 
-- **Klipper or Kalico with a bootloader offset** gets Katapult first: over CAN for a CAN build, over Web Serial for a USB build, a UART build and a USB to CAN bridge (which runs Katapult on its own USB port). Then the chip's ROM method, then Download.
-- **Without a bootloader offset** it gets the ROM method, then Download.
+- **Klipper or Kalico on STM32 or RP2** gets Katapult first if the firmware leaves room for it. CAN builds use Katapult over CAN. USB, UART and USB to CAN bridge builds use Web Serial. The chip's available ROM methods follow, then Download. Without a bootloader offset, the list skips Katapult.
 - **The ROM method** is DFU on an STM32 whose ROM has USB DFU, whatever interface the firmware itself uses: a CAN toolhead with a USB port is flashed through the ROM like any board ("over the board's USB port, if it has one"). On an RP2040 or RP2350 it is PICOBOOT, then the UF2 drive.
-- **Katapult itself** is flashed with the chip's ROM method only (DFU, or PICOBOOT and the UF2 drive), never with Katapult.
-- **An LPC176x** gets Download first (the SD card) and, for a firmware at 16 KiB, Katapult. **SAM, SAMD and HC32F460** builds get Download only: WebFlash builds them but does not flash them from the browser.
+- **Katapult alone** gets the chip's available ROM methods followed by Download. For [Katapult and firmware together](#klipper-and-katapult-together), the ROM methods come first, then Katapult's update methods, then Download.
+- **Klipper or Kalico alone on LPC176x** gets **Download** first for the SD card, followed by **Katapult** only at a 16 KiB offset. **SAM, SAMD and HC32F460** builds get Download only.
 - An uploaded Klipper file brings its own configuration in its dictionary (the micro-controller, the interface's pins, the CAN bitrate, the address), so a file decides its own methods.
 
-The board TOML's `[flash] methods`, or the setup's own `methods`, then keeps only the methods it lists, in its order. See [`[flash]`](reference/board-toml.md#flash) in the board TOML reference.
+The board TOML's [`[flash] methods`](reference/board-toml.md#flash) keeps only compatible methods in the order listed. A setup's own `methods` takes precedence. For example, `methods = ["dfu"]` offers **DFU** alone on a compatible STM32. If no listed method fits, as on an RP2040 with that same list, WebFlash warns and offers **Download** alone.
 
 ## DFU
 
@@ -166,7 +165,7 @@ On Linux, the kernel's `gs_usb` driver holds the adapter until you release it; s
 
 ## Download
 
-**Download the files** saves the build's files (or the uploaded file) for any other tool: an ST-LINK, `dfu-util`, `picotool`, OpenOCD, `bossac`, Katapult's `flashtool.py`. It is always in the list, and it is what a browser without WebUSB and Web Serial gets.
+**Download the files** saves the build's files (or the uploaded file) for another tool such as an ST-LINK, `dfu-util`, `picotool`, OpenOCD, `bossac` or Katapult's `flashtool.py`. Even if the [method list](#how-the-methods-are-picked) omits Download, picking a method the browser cannot run offers the files to download.
 
 The default steps follow the chip: "Download the files. Flash them with your board's own tool."; for SAM and SAMD "Download klipper.bin. Flash it with bossac (as `make flash` does)."
 
@@ -190,8 +189,8 @@ With Katapult ticked beside Klipper or Kalico on page 1, both are built and flas
 
 **Without a ROM method (LPC176x).** An LPC176x pair has no "flashes both at once" method, so Katapult goes on first by other means, and the Download steps say how:
 
-- with a `deployer.bin` in Katapult's build: download `deployer.bin`, copy it to the SD card as `firmware.bin`, power up once with the card in; then flash the firmware through Katapult;
-- without one: download `katapult.bin` and write it with an SWD or ISP tool; then flash the firmware through Katapult.
+- If the build includes `deployer.bin`, first check that its [deployer offset](https://github.com/Arksine/katapult#katapult-deployer) matches the existing bootloader. Copy it to the SD card as `firmware.bin` and power up once with the card in. Then flash the firmware through Katapult.
+- If there is no deployer, download `katapult.bin` and write it with an SWD or ISP tool. Then flash the firmware through Katapult.
 
 ## Drivers and permissions
 
@@ -242,6 +241,7 @@ SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="df11", MODE="0666", 
 SUBSYSTEM=="usb", ATTR{idVendor}=="2e8a", ATTR{idProduct}=="0003", MODE="0666", TAG+="uaccess"
 SUBSYSTEM=="usb", ATTR{idVendor}=="2e8a", ATTR{idProduct}=="000f", MODE="0666", TAG+="uaccess"
 SUBSYSTEM=="usb", ATTR{idVendor}=="1d50", ATTR{idProduct}=="606f", MODE="0666", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="2323", MODE="0666", TAG+="uaccess"
 ```
 
 Then reload the rules and replug the board:
@@ -252,12 +252,13 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 
 Quit `dfu-util` or STM32CubeProgrammer if one of them holds the device.
 
-**A CAN adapter.** The kernel's `gs_usb` driver owns a candleLight adapter or a bridge board as `can0`, and the browser cannot claim it while it does. Release it before **Connect**:
+**A CAN adapter.** If the kernel's `gs_usb` driver holds a candleLight adapter or a bridge board, release it before clicking **Connect**. Interface names vary, especially with several adapters plugged in.
 
-1. Stop a Klipper host that uses the adapter.
-2. Take the interface down: `sudo ip link set can0 down`
-3. Unbind the driver: `echo <name> | sudo tee /sys/bus/usb/drivers/gs_usb/unbind`, where `<name>` is the adapter's entry in `/sys/bus/usb/drivers/gs_usb/`, like `1-3:1.0`.
-4. After flashing, replug the adapter: the kernel binds it again.
+1. Find the adapter's USB interface in `/sys/bus/usb/drivers/gs_usb/`. Use `lsusb -t` to check its bus and port if several adapters are connected.
+2. Run `ls -l /sys/class/net/can*/device` and match the end of the link target to that USB interface. For example, if `/sys/class/net/can1/device` points to a path ending in `1-3:1.0`, the names are `can1` and `1-3:1.0`. Substitute your matching names in both commands below.
+3. Stop any Klipper host using that adapter, then take down its CAN interface with `sudo ip link set can1 down`.
+4. Unbind the USB interface with `echo 1-3:1.0 | sudo tee /sys/bus/usb/drivers/gs_usb/unbind`.
+5. After flashing, replug the adapter so the kernel binds it again.
 
 ### macOS
 

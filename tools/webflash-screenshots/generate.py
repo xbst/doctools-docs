@@ -41,7 +41,7 @@ import urllib.request
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from threading import Thread
+from threading import Event, Thread
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -58,6 +58,7 @@ SITE_BG = {"dark": "#131313", "light": "#F8F8F8"}
 THEMES = ("default", "midnight", "slate", "workbench")
 PASTED_VERSION = "v0.13.0-500-gdeadbee"
 WEBP_QUALITY = 85
+STARTUP_TIMEOUT = 120
 
 # Pinned for every page: About and the compiler pool read them, and the shots
 # should not show the machine they were taken on.
@@ -98,6 +99,15 @@ def _free_port() -> int:
         return s.getsockname()[1]
 
 
+def _stop_site(proc: subprocess.Popen) -> None:
+    proc.terminate()
+    try:
+        proc.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait()
+
+
 def _start_site(assets: str) -> tuple[subprocess.Popen, str]:
     """``python -m webflash`` on a free port, serving the toolchain and the
     sources from ``assets``. Returns the process and the site's URL."""
@@ -107,23 +117,32 @@ def _start_site(assets: str) -> tuple[subprocess.Popen, str]:
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
     url = None
     lines = []
-    deadline = time.time() + 120
-    while time.time() < deadline:
-        line = proc.stdout.readline()
-        if not line:
-            break
-        lines.append(line.rstrip())
-        if line.startswith("Serving:"):
-            url = line.split(None, 1)[1].strip().rstrip("/") + "/"
-            break
-    if url is None:
-        proc.kill()
-        sys.exit("webflash did not start:\n" + "\n".join(lines))
-    # Keep reading its output, so a full pipe never blocks the server.
-    Thread(target=lambda: [None for _ in proc.stdout], daemon=True).start()
-    with urllib.request.urlopen(url, timeout=60) as r:
-        r.read()
-    return proc, url
+    ready = Event()
+
+    def read_output():
+        nonlocal url
+        try:
+            with proc.stdout as output:
+                for line in output:
+                    if url is not None:
+                        continue  # Drain the pipe while the server runs.
+                    lines.append(line.rstrip())
+                    if line.startswith("Serving:"):
+                        url = line.removeprefix("Serving:").strip().rstrip("/") + "/"
+                        ready.set()
+        finally:
+            ready.set()  # The process may exit before announcing its URL.
+
+    try:
+        Thread(target=read_output, daemon=True).start()
+        if not ready.wait(STARTUP_TIMEOUT) or url is None:
+            sys.exit("webflash did not start:\n" + "\n".join(lines))
+        with urllib.request.urlopen(url, timeout=60) as r:
+            r.read()
+        return proc, url
+    except BaseException:
+        _stop_site(proc)
+        raise
 
 
 def _without_theme(src: Path, dest: Path) -> Path:
@@ -541,6 +560,7 @@ def cards(browser, cards_url: str) -> None:
     if wanted("card-build", "card-flash"):
         context = _context(browser, width=CARD_WIDTH)
         page = _open_card(context, board + "card.html?theme=dark&mock=dfu", "dark")
+        page.check("#wf-katapult")
         page.click('[data-step="firmware"] [data-wiz-next]')
         page.wait_for_function(BUILT.format(sel="'.wf-clock'"), timeout=300_000)
         _settle(page)
@@ -563,14 +583,15 @@ def cards(browser, cards_url: str) -> None:
         _shot(page, "card-fallback", box=card)
         context.close()
 
-    if wanted("theme-*"):
+    themes = [(theme, scheme) for theme in THEMES for scheme in ("dark", "light")
+              if wanted(f"theme-{theme}-{scheme}")]
+    if themes:
         context = _context(browser, width=CARD_WIDTH)
-        for theme in THEMES:
-            for scheme in ("dark", "light"):
-                page = _open_card(context, board + f"theme-{theme}.html?theme={scheme}", scheme, backdrop=False)
-                _settle(page)
-                _shot(page, f"theme-{theme}-{scheme}", select="#wf-card")
-                page.close()
+        for theme, scheme in themes:
+            page = _open_card(context, board + f"theme-{theme}.html?theme={scheme}", scheme, backdrop=False)
+            _settle(page)
+            _shot(page, f"theme-{theme}-{scheme}", select="#wf-card")
+            page.close()
         context.close()
 
 
@@ -603,11 +624,7 @@ def main(assets: str) -> None:
         if server is not None:
             server.shutdown()
             server.server_close()
-        proc.terminate()
-        try:
-            proc.wait(timeout=10)
-        except subprocess.TimeoutExpired:
-            proc.kill()
+        _stop_site(proc)
         tmpdir.cleanup()
 
 

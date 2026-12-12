@@ -26,7 +26,7 @@ The site writes the TOML as you work:
 2. Go to the **Embed** step: the step bar links to it from every step. In **Embed options**, give the card its title, description and photo, add a setup for each way the board is connected, and choose what the reader may change. [Embed](site/embed.md) describes every field.
 3. Click **Save TOML**.
 
-**Generate** in the same footer shows the card as it will look and runs it, and its **Download HTML** gives the same file as step 3 below. For a docs site that renders its pages in CI, the TOML is all you keep.
+**Generate** in the same footer lets you try the card and **Download HTML** saves it. For a docs site that renders its pages in CI, keep the TOML and the files it names.
 
 To change a TOML later, open it with **Open TOML** in the site's top bar, with its photo (the file picker takes both), change it, and save it again. The site keeps every value but writes the text fresh, so comments in the file are lost.
 
@@ -85,7 +85,7 @@ That writes `my-board.webflash.html` beside the TOML and prints its size. Warnin
 
 Without `-i`, the page loads the photo and the prebuilt file from beside it, by the paths the TOML gives. [Command line and CI](command-line.md) has the rest of the command.
 
-The same TOML and files give the same bytes on every machine, and the same as the site's Generate, so a page only changes when its inputs or the WebFlash version do.
+The command and the site's **Generate** give the same bytes for the same WebFlash version, TOML, theme, assets and `-i` setting. Use the command for a [board-local theme](reference/themes.md#creating-your-own-theme).
 
 ## Embed it with md-iframe
 

@@ -106,7 +106,7 @@ A configuration that did not load shows "The configuration did not load", the re
 
 ### Flash
 
-![A card's Flash step: the method select, the steps before Connect and the Connect button](../../assets/webflash/card-flash.webp)
+![A card's Flash step with DFU selected, Katapult and Klipper in the write list, and instructions above Connect](../../assets/webflash/card-flash.webp)
 
 The Flash step is the site's flash panel in its compact form: the method select, the list of what is written, the steps before **Connect**, the progress, the result with the `printer.cfg` lines, and the log. Its methods are what the build's `.config` allows, narrowed and ordered by the setup's `methods`, else by `[flash] methods`, and its instructions are `[flash.instructions]`'s. Katapult and the firmware built together are flashed as one, as on the site; [Flashing methods](../flashing.md) and the site's [Flash](../site/flash.md) step describe each method.
 
@@ -181,7 +181,9 @@ Inside the page, the runtime fires a `webflash-relayout` event on `window` for a
 
 ## The same bytes everywhere
 
-The site's Generate and the command line render through the same code, so the same board TOML and files give the same bytes, with or without `-i`. Nothing in the page depends on when, where or on what it was rendered: no timestamps, random values, absolute paths or environment, a fixed table of media types for data URLs, the configuration JSON with sorted keys and ASCII only, and LF newlines on every platform. A page committed to a repository changes only when its TOML, its files, its theme or the WebFlash version changes.
+The site's **Generate** and the command line produce the same bytes for the same WebFlash version, board TOML, theme, assets and `-i` setting. Only the command line can load a [board-local theme](themes.md#creating-your-own-theme).
+
+The renderer leaves out timestamps, random values, absolute paths and environment details. It uses a fixed table of media types for data URLs, writes the configuration JSON with sorted keys and ASCII only, and uses LF newlines on every platform.
 
 ## What `/engine/v1/` serves
 

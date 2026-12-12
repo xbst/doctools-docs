@@ -1,6 +1,8 @@
 # A firmware file flashed as it is, with nothing to configure or build: here
 # a Katapult build for the STM32G0B1, installed with the chip's DFU bootloader.
-# README.md says how katapult.bin was built.
+# WebFlash built katapult.bin from Katapult 3b973a4 with the configuration in
+# ../katapult-stm32g0b1/katapult-stm32g0b1.toml. For the recipe and SHA-256, see
+# https://github.com/xbst/webflash/blob/6d419fff80b51fd7a4397c7cba903c96304b2d60/examples/prebuilt/README.md
 
 [board]
 title = "Katapult for STM32G0B1 (prebuilt)"

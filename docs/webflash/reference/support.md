@@ -17,7 +17,9 @@ WebFlash builds whatever the project's Kconfig offers for an Arm architecture. W
 | **SAM, SAMD** | `MACH_ATSAM` (SAM3, SAM4, SAME70), `MACH_ATSAMD` (SAMC21, SAMD21, SAMD51, SAME5x) | **Download** |
 | **HC32F460** | `MACH_HC32F460` | **Download** |
 
-**Download** is always there, last: the firmware files to flash with any other tool (an SD card, ST-LINK, picotool, OpenOCD, bossac). A board TOML's `[flash] methods`, or a setup's own `methods`, narrows and orders the list; see the [board TOML reference](board-toml.md).
+By default, **Download** comes last except for LPC176x firmware built alone. At a 16 KiB offset, an LPC176x Klipper or Kalico build gets **Download**, then **Katapult**.
+
+The board TOML's [`[flash] methods`](board-toml.md#flash), or a setup's own `methods` if present, keeps compatible methods in the order listed. With `methods = ["dfu"]`, a compatible STM32 gets **DFU** alone. If none of the listed methods fit, WebFlash warns and falls back to **Download** alone. See [How the methods are picked](../flashing.md#how-the-methods-are-picked).
 
 ### Katapult
 
@@ -65,10 +67,10 @@ Every method was first run against scripted devices, then on these boards, on Wi
 | RP2040 board (KUSBA, IS25LP flash chip) | PICOBOOT and the UF2 drive, Klipper alone and Katapult and Klipper together | Brave 1.98 (PICOBOOT), Chrome 156 | Pass |
 | No board | Configure, build and download | Edge 156, Firefox 159 | Pass |
 
-Not run on a board yet: Katapult in UART mode, a CAN node reached by its typed `canbus_uuid`, an RP2350, and any flashing of LPC176x, SAM, SAMD and HC32F460 builds (their builds pass the parity checks; they are download-only). Every hardware run so far was on Windows: the Linux and macOS steps (udev rules, the `dialout` group, unbinding `gs_usb`) come from those systems' documentation, not from a run.
+Hardware tests have yet to cover Katapult in UART mode, a CAN node reached by its typed `canbus_uuid`, an RP2350 or flashing LPC176x, SAM, SAMD and HC32F460 builds. Those builds pass the parity checks. Every hardware run so far was on Windows. The Linux and macOS steps (udev rules, the `dialout` group, unbinding `gs_usb`) come from those systems' documentation.
 
 !!! note "An RP2040 board with an IS25LP flash chip"
-    Klipper's default RP2040 build carries the stage-2 bootloader for the W25Q080 flash. A board with an IS25LP chip, such as a KUSBA, boots Klipper only with **Enable extra low-level configuration options** and **Flash chip: GENERIC_03H with CLKDIV 4**. WebFlash cannot tell from the board; the build flashes and verifies either way.
+    The default RP2040 stage-2 bootloader targets W25Q080 flash. On an IS25LP board such as the KUSBA, it can flash and verify successfully but fail to boot. In [Configure](../site/configure.md#options-only-katapult-uses), turn on **Enable extra low-level configuration options** and set **Flash chip** to **GENERIC_03H with CLKDIV 4**. For Klipper alone, set it in Klipper's options. With Katapult, set it under **Katapult only** because Katapult supplies the stage-2 bootloader.
 
 ## Browsers
 
