@@ -113,6 +113,28 @@ Write somewhere else with `-o` / `--output`. The directory must already exist.
 pinconnect board.toml -o docs/my-board.html
 ```
 
+## Recover a board from HTML
+
+Pass a saved PinConnect `.html` or `.htm` file to the same command. This example writes `board.recovered.toml` beside the page.
+
+```bash
+pinconnect board.pinout.html
+```
+
+Use `-o` to choose the TOML name and folder. The folder must already exist.
+
+```bash
+pinconnect board.pinout.html -o restored/board.toml
+```
+
+If the page embeds the image, PinConnect writes the original bytes beside the recovered TOML and sets `image` to the saved filename. It ignores any directories in the embedded image name. Existing files are safe. PinConnect adds a number to an occupied default filename or image name and reports an error if an explicit `-o` path already exists.
+
+If the page only links to an image, the TOML keeps the reference. PinConnect prints a warning and leaves the image for you to supply. Recovery runs locally without executing the page or fetching the image.
+
+New pinouts contain a hidden copy of the supported board fields, including connector IDs, pin rows, symbols, jumper settings and directory paths. Anyone with the HTML can recover these values. The copy uses the theme selected at render time, including a `-t` override. An `-i` override embeds the replacement photo. Keep your source files for comments, formatting, extra keys and any custom connector or theme definitions.
+
+For older pages, PinConnect reconstructs the board from the hotspots, connector drawings and jumper controls. Check the result before using it. Different label styles can produce the same drawing, a hidden symbol or pin may be missing entirely, and a custom theme may be unrecognizable. You can also [open a saved page in the designer](designer.md#open-a-saved-pinout).
+
 ## What it needs alongside the config
 
 Three things are resolved relative to the board config:
@@ -182,4 +204,4 @@ All of these print to stderr and exit with status 1.
 
 A malformed config reports the specific problem, such as a TOML syntax error, a missing required key, an unknown `[geometry]` key, or a duplicate connector `id`, rather than a traceback.
 
-Mixing the two modes is a usage error with status 2: `--port` and `--no-browser` apply only to the designer, so they cannot be combined with a config, and `-o`, `-i` and `-t` need a config to render.
+Mixing modes is a usage error with status 2. Use `--port` and `--no-browser` only with the designer, `-i` and `-t` only when rendering TOML, and `-o` when rendering or recovering a file.

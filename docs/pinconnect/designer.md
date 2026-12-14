@@ -25,14 +25,24 @@ The designer must be served over HTTP. It fetches its runtime at startup, so ope
 
 A toolbar across the top, and three panels whose dividers you can drag:
 
-- **Toolbar**: Undo, Redo, Open Image, Open TOML, Save TOML, **Generate HTML**, **Export PNG**, a **Theme** selector, and **?** for the About box.
+- **Toolbar**: Undo, Redo, Open Image, Open TOML, **Open HTML**, Save TOML, **Generate HTML**, **Export PNG**, a **Theme** selector, and **?** for the About box.
 - **Connectors / TOML** (left): the **Connectors** tab has a **Board title** field, which sets the generated page's title in the browser tab, above the list of the board's connectors. It is selected on your first visit. The **TOML** tab holds the live, editable config. The designer remembers which tab you last used.
-- **Board Image** (top right): your photo with connector boxes over it, and the **+ Add Connector** button.
+- **Board Image** (top right): your photo with connector boxes over it, **Save Image** and **+ Add Connector**.
 - **Connector Editor** (bottom right): fields and pin list for the selected connector, and its jumper settings on a pin header. It takes all the room below the divider, and the connector drawing in it grows with it, so dragging the divider up gives a bigger drawing to work on.
 
-You can load a photo while the renderer starts. **Generate HTML** and **+ Add Connector** become available when it finishes. **Export PNG** also needs a photo, so use **Open Image** even if your TOML already names the file.
+You can load a photo while the renderer starts. **Open HTML**, **Generate HTML** and **+ Add Connector** become available when it finishes. **Export PNG** also needs a photo, so use **Open Image** even if your TOML already names the file.
 
 The **Theme** selector sets the board's `theme`, which controls the colors, fonts and layout of the generated page, including the housing, cavity, outline and label colors of the connector drawings. The connector *shapes* do not change. The designer keeps its dark colors. Use **Generate HTML** to see the theme on the finished page. See [Themes](reference/themes.md).
+
+## Open a saved pinout
+
+Choose **Open HTML** on the toolbar and select a PinConnect page. The designer reads the file locally and restores the editable board. **Undo** brings back the previous board and photo together.
+
+- Choose **Save TOML** to keep the recovered config.
+- If the page embeds a photo, choose **Save Image** above the board to download the original image without the connector boxes. Keep it beside the TOML with the filename shown in `image`.
+- If the page only links to the photo, the boxes appear on a blank board. Choose **Open Image** to supply the missing file.
+
+Older pages show a warning because PinConnect has to infer some fields from the drawings. Check the connector types, pin rows and jumper settings before using the result. New pages store the supported board fields in the HTML. Keep your original TOML for comments and formatting, and keep any custom theme or connector files. See [command-line recovery](command-line.md#recover-a-board-from-html) for details.
 
 ## Workflow
 
@@ -147,11 +157,11 @@ If the config cannot be rendered, the dialog shows why and Download is disabled 
 
 Click **Save TOML**, and keep the file with your board photo.
 
-The pinout you downloaded is finished and standalone, so this is not for it. It is for the next revision of the board: **Open TOML** loads the config back in, **Open Image** brings back the photo, and you carry on from where you left off.
+For the next revision, use **Open TOML** and **Open Image** to load your source files, or [open a saved pinout](#open-a-saved-pinout) if you only have the HTML.
 
 If you close or reload the tab with changes you have not saved, the browser asks you to confirm first. It compares against the last config you saved or opened, so opening one and closing again straight away does not ask.
 
-![The toolbar with Save TOML, Generate HTML and Export PNG](../assets/pinconnect/workflow-6-save.png)
+![The toolbar with Open HTML, Save TOML, Generate HTML and Export PNG](../assets/pinconnect/workflow-6-save.png)
 
 ## Keyboard shortcuts
 
@@ -172,7 +182,7 @@ Use `Cmd` in place of `Ctrl` and `Option` in place of `Alt` on macOS. Undo and R
 
 ### "Renderer unavailable" in the toolbar
 
-The designer downloads its Python runtime from `cdn.jsdelivr.net` on first load. If that host is blocked by a network policy, an extension or an offline machine, nothing can render: **Generate HTML**, **Export PNG** and **+ Add Connector** stay disabled and connectors show as "Unknown type" instead of drawings.
+The designer downloads its Python runtime from `cdn.jsdelivr.net` on first load. If that host is blocked by a network policy, an extension or an offline machine, nothing can render: **Open HTML**, **Generate HTML**, **Export PNG** and **+ Add Connector** stay disabled and connectors show as "Unknown type" instead of drawings.
 
 Allow `cdn.jsdelivr.net`, or use the [command line tool](command-line.md), which needs no network at all. Hover the message for the underlying error.
 

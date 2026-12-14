@@ -69,7 +69,7 @@ Click **Download** to save the HTML page. In classic view, as shown below, hover
 
 Click **Save TOML** to keep the config the designer has been writing as you work. You can inspect or edit it in the **TOML** tab; saving works from either tab.
 
-You don't need it for the pinout you just downloaded, but it makes editing pinouts much easier: load it back with **Open TOML**, adjust, and generate again.
+Use **Open TOML** to edit the original config later, including your comments. If you lose the source files, [**Open HTML**](designer.md#open-a-saved-pinout) recovers the board and any embedded photo.
 
 ## Where to go next
 
