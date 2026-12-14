@@ -11,7 +11,7 @@ PinConnect is a generator with two front ends and an optional publishing step.
 - The **designer** is a visual way to write the config. It loads the generator into your browser and calls it, so the preview and download come from the same code as the command line tool.
 - **[md-iframe](../md-iframe/index.md)** is glue for documentation sites, turning the generated HTML into a responsive iframe in a Markdown page. It is a separate tool, and embeds any page, not only pinouts.
 
-There is one renderer, not two. A config produces the same bytes whether you press Generate in the browser or run `pinconnect` in a terminal.
+With the same config and image settings, **Generate HTML** produces the same bytes as `pinconnect` in a terminal. The designer can also [export a PNG diagram](designer.md#export-a-png-diagram) in any bundled theme.
 
 Keep the config. A pinout is derived from it, so when the board changes you edit the config and regenerate rather than starting over. You can write one by hand; the designer is a convenience, not a requirement.
 
@@ -66,7 +66,7 @@ Writing your own is easy, because a theme only has to state what differs; every 
 
 ## How the designer reaches the connector types and themes
 
-The designer loads the `pinconnect` package itself into the browser and asks it directly. The designer only sees what is **bundled with the package**. If you created a connector type or theme linked in a board's own `connector_dir` or `theme_dir`, the designer cannot read it since it lives on your disk. Such a board renders with the bundled definition of any name it shares, which is not what `pinconnect` would produce. The Generate dialog warns you when this happens, and those boards should be rendered from the [command line](command-line.md).
+The designer loads the `pinconnect` package itself into the browser and asks it directly. The designer only sees what is **bundled with the package**. If you created a connector type or theme linked in a board's own `connector_dir` or `theme_dir`, the designer cannot read it since it lives on your disk. Such a board renders with the bundled definition of any name it shares, which is not what `pinconnect` would produce. Both previews warn you when this happens, and those boards should be rendered from the [command line](command-line.md).
 
 ## What "self-contained" means for the output
 

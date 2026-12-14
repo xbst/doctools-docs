@@ -50,7 +50,9 @@ You can also drag the handles in the **Connectors** list to set the order of con
 
 ## Step 5: Generate
 
-Click **Generate**. The dialog renders your pinout and shows it exactly as it will look.
+For a still image, choose [**Export PNG**](designer.md#export-a-png-diagram) on the toolbar. You can save a diagram with every connector in any bundled theme.
+
+For an interactive page, choose **Generate HTML**. The dialog shows the page you can download.
 
 ![The Generate dialog showing a rendered pinout, with a theme selector, an embed toggle and a Download button](../assets/pinconnect/workflow-7-generate.png)
 
@@ -67,7 +69,7 @@ Click **Download** to save the HTML page. In classic view, as shown below, hover
 
 Click **Save TOML** to keep the config the designer has been writing as you work. You can inspect or edit it in the **TOML** tab; saving works from either tab.
 
-You don't need it for the pinout you just downloaded, but it makes editing pinouts much easier: load it back with **Open TOML**, adjust, and generate again.
+Use **Open TOML** to edit the original config later, including your comments. If you lose the source files, [**Open HTML**](designer.md#open-a-saved-pinout) recovers the board and any embedded photo.
 
 ## Where to go next
 

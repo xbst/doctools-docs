@@ -11,9 +11,9 @@ PinConnect turns a photo of a circuit board into an interactive pinout diagram. 
 
 There are two ways of generating pinouts with it:
 
-**In the browser.** Open the designer at [pinconnect.isiks.tech](https://pinconnect.isiks.tech), load a board image, draw a box over each connector, label the pins, and press **Generate**. Nothing to install. Start with [Getting started](getting-started.md).
+**In the browser.** Open the designer at [pinconnect.isiks.tech](https://pinconnect.isiks.tech), load a board image, draw a box over each connector, and label the pins. Choose **Generate HTML** for an interactive pinout or [**Export PNG**](designer.md#export-a-png-diagram) for an image of the full diagram. Nothing to install. Start with [Getting started](getting-started.md).
 
-**From the command line.** `pinconnect board.toml` renders the same file from a saved config, which is what you want for regenerating pinouts as a board changes, or in a CI job that publishes a docs site. See [Command line and CI](command-line.md).
+**From the command line.** `pinconnect board.toml` renders the same HTML file from a saved config, which is what you want for regenerating pinouts as a board changes, or in a CI job that publishes a docs site. See [Command line and CI](command-line.md).
 
 ## Contents
 

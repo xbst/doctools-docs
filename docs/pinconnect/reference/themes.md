@@ -17,7 +17,7 @@ height = 1080
 theme = "atlas"
 ```
 
-In the [designer](../designer.md#7-generate-the-pinout), select **Atlas** in the **Theme** menu and press **Generate**. To override the board's theme for one render, use the [command line](../command-line.md#choose-a-theme).
+In the [designer](../designer.md#7-generate-the-pinout), select **Atlas** in the **Theme** menu and press **Generate HTML**. To override the board's theme for one HTML render, use the [command line](../command-line.md#choose-a-theme).
 
 ```bash
 pinconnect board.toml --theme atlas -i
@@ -60,7 +60,9 @@ If the theme offers a view switch, you can link directly to either view by addin
 
 ## Save diagram as PNG
 
-Use **Save diagram as PNG** in either view. Look for the download icon on narrow screens. The PNG includes the title, photo, every card with its labels, symbols and descriptions, the group outlines and links, and all jumper choices and cap positions in the current light or dark colors. Zoom and pan have no effect on the saved area. The image leaves out the toolbar, classic list and tooltips, selection highlights, keyboard focus and hover previews.
+The [designer's **Export PNG** button](../designer.md#export-a-png-diagram) works with all seven bundled themes. You can pick a theme for the image without changing the board's theme or adding any controls to the HTML.
+
+In a generated page with PNG export enabled, use **Save diagram as PNG** in either view. Look for the download icon on narrow screens. The PNG includes the title, photo, every card with its labels, symbols and descriptions, the group outlines and links, and all jumper choices and cap positions in the current light or dark colors. Zoom and pan have no effect on the saved area. The image leaves out the toolbar, classic list and tooltips, selection highlights, keyboard focus and hover previews.
 
 The image uses the choices you made on the diagram. When you save from classic view with a connector pinned, the choices in that tooltip or panel apply to that connector in the PNG only. Unchanged groups use their starting positions.
 
