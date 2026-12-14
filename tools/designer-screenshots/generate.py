@@ -1,4 +1,4 @@
-"""Regenerate the 9 screenshots in the PinConnect designer docs of the visual designer.
+"""Regenerate the 10 screenshots in the PinConnect designer docs of the visual designer.
 
 Playwright drives the system Chrome against the designer served on a local
 port, loads a sample board (image first, then TOML), and captures each panel.
@@ -183,6 +183,7 @@ def main(toml_path: Path, png_path: Path):
             # shot depend on which board the contributor passed.
             page.wait_for_selector("#gen-theme")
             page.select_option("#gen-theme", "default")
+            page.locator("#gen-theme").blur()
             page.wait_for_selector("#gen-preview iframe")
             page.wait_for_function(
                 "document.getElementById('gen-status')"
@@ -192,6 +193,16 @@ def main(toml_path: Path, png_path: Path):
             page.click(".modal-close")
             time.sleep(0.3)
 
+            # Show the PNG preview with a theme whose HTML is classic only.
+            page.click("#export-png-btn")
+            page.select_option("#gen-theme", "ocean")
+            page.locator("#gen-theme").blur()
+            preview = page.frame_locator("#gen-preview iframe")
+            preview.locator(".dg-card").first.wait_for()
+            preview.locator("body").evaluate("el => el.ownerDocument.fonts.ready")
+            page.locator(".modal").screenshot(path=str(ASSETS / "workflow-7-png.png"))
+            page.click(".modal-close")
+
             # 8. The About box, the first thing a visitor to the hosted site sees.
             page.click("#about-btn")
             page.wait_for_selector(".modal-body")
@@ -199,7 +210,7 @@ def main(toml_path: Path, png_path: Path):
             page.locator(".modal").screenshot(path=str(ASSETS / "designer-about.png"))
 
             browser.close()
-        print(f"OK - 9 designer screenshots written to {ASSETS.relative_to(REPO).as_posix()}/")
+        print(f"OK - 10 designer screenshots written to {ASSETS.relative_to(REPO).as_posix()}/")
     finally:
         server.shutdown()
         server.server_close()

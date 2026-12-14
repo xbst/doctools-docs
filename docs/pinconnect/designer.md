@@ -1,8 +1,8 @@
 # The designer
 
-The designer is where a board photo becomes a pinout. You load an image, draw a box over each connector, label the pins, and press Generate. It also writes a [board config](reference/board-toml.md) as you work, which you save so you can come back to the board later.
+The designer is where a board photo becomes a pinout. You load an image, draw a box over each connector, label the pins, and choose an interactive HTML page or a PNG diagram. It also writes a [board config](reference/board-toml.md) as you work, which you save so you can come back to the board later.
 
-It runs the real generator in your browser rather than an imitation of it, so the preview is the file you download, and that file is identical to what the `pinconnect` command produces from the same config.
+The designer runs the generator in your browser. The HTML you download matches what the `pinconnect` command produces from the same config and image settings.
 
 ## Running it
 
@@ -25,14 +25,14 @@ The designer must be served over HTTP. It fetches its runtime at startup, so ope
 
 A toolbar across the top, and three panels whose dividers you can drag:
 
-- **Toolbar**: Undo, Redo, Open Image, Open TOML, Save TOML, **Generate**, a **Theme** selector, and **?** for the About box.
+- **Toolbar**: Undo, Redo, Open Image, Open TOML, Save TOML, **Generate HTML**, **Export PNG**, a **Theme** selector, and **?** for the About box.
 - **Connectors / TOML** (left): the **Connectors** tab has a **Board title** field, which sets the generated page's title in the browser tab, above the list of the board's connectors. It is selected on your first visit. The **TOML** tab holds the live, editable config. The designer remembers which tab you last used.
 - **Board Image** (top right): your photo with connector boxes over it, and the **+ Add Connector** button.
 - **Connector Editor** (bottom right): fields and pin list for the selected connector, and its jumper settings on a pin header. It takes all the room below the divider, and the connector drawing in it grows with it, so dragging the divider up gives a bigger drawing to work on.
 
-While the runtime is still starting, the toolbar shows its progress and **Generate** and **+ Add Connector** are disabled. Loading a photo works straight away.
+You can load a photo while the renderer starts. **Generate HTML** and **+ Add Connector** become available when it finishes. **Export PNG** also needs a photo, so use **Open Image** even if your TOML already names the file.
 
-The **Theme** selector sets the board's `theme`, which controls the colors, fonts and layout of the generated page, including the housing, cavity, outline and label colors of the connector drawings. The connector *shapes* do not change. The designer's own chrome keeps its fixed dark colors whichever theme you pick; to see a theme, use Generate. See [Themes](reference/themes.md).
+The **Theme** selector sets the board's `theme`, which controls the colors, fonts and layout of the generated page, including the housing, cavity, outline and label colors of the connector drawings. The connector *shapes* do not change. The designer keeps its dark colors. Use **Generate HTML** to see the theme on the finished page. See [Themes](reference/themes.md).
 
 ## Workflow
 
@@ -122,7 +122,7 @@ Visual edits, from picking a theme or opening an image to changing a connector, 
 
 ### 7. Generate the pinout
 
-Click **Generate**. The dialog renders the pinout and shows the real page, not an approximation.
+Choose **Generate HTML** for an interactive page or [**Export PNG**](#export-a-png-diagram) for a still image.
 
 ![The Generate dialog showing a rendered pinout, with a theme selector, an embed toggle and a Download button](../assets/pinconnect/workflow-7-generate.png)
 
@@ -134,6 +134,15 @@ Choose **Atlas** to preview [all connectors together](examples/jumpers.md#all-si
 
 If the config cannot be rendered, the dialog shows why and Download is disabled until it can.
 
+#### Export a PNG diagram
+
+1. Load the photo with **Open Image** and click **Export PNG** on the toolbar. The preview shows all connectors together, even if the board's HTML opens only in classic view.
+2. Choose any bundled **Theme** and select **Light** or **Dark** under **Colors**. These choices apply only to the PNG. Your board config and HTML stay the same.
+3. Choose any jumper settings you want to show. Changing the theme rebuilds the preview and restores the starting settings.
+4. Click **Save diagram as PNG** or tap the download icon. On a phone, choose **Download PNG** or **Open PNG**. The [saved image](reference/themes.md#save-diagram-as-png) includes the entire diagram even when you zoom in.
+
+![The Export PNG dialog showing the full connector diagram in Ocean with dark colors and the Save diagram as PNG button](../assets/pinconnect/workflow-7-png.png)
+
 ### 8. Save the config
 
 Click **Save TOML**, and keep the file with your board photo.
@@ -142,7 +151,7 @@ The pinout you downloaded is finished and standalone, so this is not for it. It 
 
 If you close or reload the tab with changes you have not saved, the browser asks you to confirm first. It compares against the last config you saved or opened, so opening one and closing again straight away does not ask.
 
-![The toolbar, with the Save TOML button and the Generate button](../assets/pinconnect/workflow-6-save.png)
+![The toolbar with Save TOML, Generate HTML and Export PNG](../assets/pinconnect/workflow-6-save.png)
 
 ## Keyboard shortcuts
 
@@ -163,7 +172,7 @@ Use `Cmd` in place of `Ctrl` and `Option` in place of `Alt` on macOS. Undo and R
 
 ### "Renderer unavailable" in the toolbar
 
-The designer downloads its Python runtime from `cdn.jsdelivr.net` on first load. If that host is blocked by a network policy, an extension or an offline machine, nothing can render: **Generate** and **+ Add Connector** stay disabled and connectors show as "Unknown type" instead of drawings.
+The designer downloads its Python runtime from `cdn.jsdelivr.net` on first load. If that host is blocked by a network policy, an extension or an offline machine, nothing can render: **Generate HTML**, **Export PNG** and **+ Add Connector** stay disabled and connectors show as "Unknown type" instead of drawings.
 
 Allow `cdn.jsdelivr.net`, or use the [command line tool](command-line.md), which needs no network at all. Hover the message for the underlying error.
 
@@ -173,7 +182,7 @@ If you serve the designer folder yourself, the same message means its payload, `
 
 The designer offers the connector types bundled with PinConnect. It cannot read a type you have written into a board's own `connector_dir`, because that folder is on your disk and the designer only has the config text.
 
-Such a board still renders, but **with the bundled definition of any type whose name it shares**, which is not what `pinconnect` would produce. The Generate dialog says so when it happens. Render those boards with the command line tool, and see [connector types](reference/connector-types.md) for adding a type to the bundled library instead.
+Such a board still renders, but **with the bundled definition of any type whose name it shares**, which is not what `pinconnect` would produce. Both previews warn you when this happens. Render those boards with the command line tool, and see [connector types](reference/connector-types.md) for adding a type to the bundled library instead.
 
 The same applies to a theme in a board's own `theme_dir`.
 
